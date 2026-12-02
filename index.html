@@ -30,21 +30,18 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #intro{position:fixed;inset:0;z-index:50;overflow:hidden;color:#f2f5f9;
   background:radial-gradient(90% 70% at 30% 55%,#10233d 0%,#081424 55%,#050d18 100%);
   transition:opacity .9s ease,visibility .9s}
-#intro::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:radial-gradient(rgba(142,197,255,.16) 1px,transparent 1.2px);background-size:22px 22px;
+#intro::before{display:none;content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:radial-gradient(rgba(142,197,255,.16) 1px,transparent 1.2px);background-size:22px 22px;
   -webkit-mask-image:radial-gradient(70% 70% at 35% 55%,#000 30%,transparent 80%);mask-image:radial-gradient(70% 70% at 35% 55%,#000 30%,transparent 80%)}
 #intro.gone{opacity:0;visibility:hidden}
 .bgs{position:absolute;inset:0;z-index:0;background:#050d18}
 .bgs video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
-.shade{position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(270deg,rgba(5,13,24,.92) 0%,rgba(5,13,24,.72) 38%,rgba(5,13,24,.25) 70%,rgba(5,13,24,.45) 100%),
-  linear-gradient(0deg,rgba(5,13,24,.85) 0%,transparent 35%)}
+.shade{display:none}
 #intro.opening{background:transparent}
 #intro.opening::before,#intro.opening .bgs,#intro.opening .shade,#intro.opening .ib,#intro.opening .hud,#intro.opening .ibar{opacity:0!important;transition:opacity .25s!important}
 .door{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;z-index:5;display:none;transition:transform 1s cubic-bezier(.7,0,.2,1) .15s}
 .door.l{left:0}.door.r{right:0}
 .door img{position:absolute;top:0;height:100%;width:100vw;object-fit:cover;transform:scale(1.02)}
 .door.l img{left:0}.door.r img{right:0}
-.door::after{content:"";position:absolute;inset:0;background:rgba(5,13,24,.55)}
 #intro.opening .door{display:block}
 #intro.opening.go .door.l{transform:translateX(-101%)}#intro.opening.go .door.r{transform:translateX(101%)}
 .ib{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;
@@ -67,13 +64,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .mask{overflow:hidden;display:block;padding-bottom:.08em}
 .mask>span{display:block;transform:translateY(110%);transition:transform 1s cubic-bezier(.2,.8,.2,1) var(--d)}
 #intro.run .mask>span{transform:none}
+.ib .txt,.hud,.ibar{text-shadow:0 1px 2px rgba(0,0,0,.55),0 2px 18px rgba(0,0,0,.45)}
 .ib h1{margin:10px 0 12px;font-size:clamp(56px,8.5vw,108px);line-height:1;font-weight:700}
-.ib p{margin:0;color:#9fb3c9;font-size:clamp(16px,1.5vw,19px);max-width:28ch}
+.ib p{margin:0;color:#eef3f8;font-size:clamp(16px,1.5vw,19px);max-width:28ch}
 .kp{display:flex;gap:clamp(18px,3vw,40px);margin-top:28px;opacity:0;transition:opacity .8s 1.3s}
 #intro.run .kp{opacity:1}
 .kp div{border-top:1px solid rgba(142,197,255,.25);padding-top:10px;min-width:84px}
 .kp b{display:block;font-size:clamp(22px,2.4vw,30px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
-.kp span{color:#8aa0b8;font-size:13px}
+.kp span{color:#e3eaf2;font-size:13px}
 .hud{position:absolute;z-index:2;bottom:clamp(16px,3vw,36px);left:clamp(20px,4vw,56px);display:flex;align-items:center;gap:10px;
   font-size:13px;color:#8aa0b8;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .8s 1.6s}
 #intro.run .hud{opacity:1}
@@ -83,7 +81,6 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .ibar button{background:none;border:0;color:#9fb3c9;font-size:14px;min-height:44px;padding:0 6px}
 @media(max-width:700px){
   .ib{grid-template-columns:1fr;align-content:end;gap:18px;padding:64px 24px 150px}
-  .shade{background:linear-gradient(0deg,rgba(5,13,24,.95) 0%,rgba(5,13,24,.75) 45%,rgba(5,13,24,.2) 80%,rgba(5,13,24,.4) 100%)}
   .ib .art{order:2;margin-inline:-24px}
   .kp{margin-top:20px}.kp div{min-width:0}
   .hud{left:24px;bottom:70px}
