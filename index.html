@@ -92,7 +92,7 @@ header{position:fixed;top:0;inset-inline:0;z-index:10;display:flex;flex-wrap:wra
 .iso .fl{opacity:0;transition:opacity .9s .5s}
 .iso .lb{opacity:0;transition:opacity .6s .6s;font:500 10px "IBM Plex Sans Arabic",sans-serif;fill:var(--mut)}
 .iso .lbl{stroke:var(--mut);stroke-width:.6;fill:none;opacity:0;transition:opacity .6s .6s}
-.iso g.on .ln{stroke-dashoffset:0}.iso g.on .fl,.iso g.on .lb,.iso g.on .lbl{opacity:1}
+.iso g.on .ln{stroke-dashoffset:0}.iso g.on .fl,.iso g.cur .lb,.iso g.cur .lbl{opacity:1}
 .iso g.ghost .ln{stroke-dashoffset:0;opacity:.12;transition:none}
 .iso g.cur .lb{fill:var(--paper)}
 .tl{display:flex;align-items:center;gap:12px;margin:10px 0 2px}
@@ -384,17 +384,16 @@ function blueprint() {
       }
     } catch (e) {}
   }
-  const firstSym = map.getStyle().layers.find(l => l.type === 'symbol');
   try {
-    map.addSource('sat', {type: 'raster', url: 'mapbox://mapbox.satellite', tileSize: 256});
-    map.addLayer({id: 'sat', type: 'raster', source: 'sat', minzoom: 12,
-      paint: {'raster-opacity': ['interpolate', ['linear'], ['zoom'], 12.5, 0, 15.2, 1], 'raster-saturation': -0.15, 'raster-contrast': 0.08}},
-      firstSym && firstSym.id);
-  } catch (e) {}
+    map.addSource('sat', {type: 'raster', tileSize: 512, maxzoom: 19, attribution: '© Mapbox © Maxar',
+      tiles: ['https://api.mapbox.com/v4/mapbox.satellite/{z}/{x}/{y}@2x.jpg90?access_token=' + TOKEN]});
+    map.addLayer({id: 'sat', type: 'raster', source: 'sat', minzoom: 11,
+      paint: {'raster-opacity': ['interpolate', ['linear'], ['zoom'], 13.6, 0, 15, 1], 'raster-fade-duration': 300}});
+  } catch (e) { console.warn('sat', e); }
   try {
     map.addLayer({id: 'b3d', source: 'composite', 'source-layer': 'building', type: 'fill-extrusion', minzoom: 14,
       paint: {'fill-extrusion-color': '#1d4f80', 'fill-extrusion-height': ['coalesce', ['get', 'height'], 6],
-        'fill-extrusion-base': ['coalesce', ['get', 'min_height'], 0], 'fill-extrusion-opacity': ['interpolate', ['linear'], ['zoom'], 14, .75, 16, .25]}});
+        'fill-extrusion-base': ['coalesce', ['get', 'min_height'], 0], 'fill-extrusion-opacity': ['interpolate', ['linear'], ['zoom'], 14, .75, 15, 0]}});
   } catch (e) {}
 }
 
