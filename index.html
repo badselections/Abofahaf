@@ -34,9 +34,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
   -webkit-mask-image:radial-gradient(70% 70% at 35% 55%,#000 30%,transparent 80%);mask-image:radial-gradient(70% 70% at 35% 55%,#000 30%,transparent 80%)}
 #intro.gone{opacity:0;visibility:hidden}
 .bgs{position:absolute;inset:0;z-index:0;background:#050d18}
-.bgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.14);
-  transition:opacity .7s ease,transform 2.4s cubic-bezier(.2,.6,.3,1)}
-.bgs img.on{opacity:1;transform:scale(1.02)}
+.bgs video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
 .shade{position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(270deg,rgba(5,13,24,.92) 0%,rgba(5,13,24,.72) 38%,rgba(5,13,24,.25) 70%,rgba(5,13,24,.45) 100%),
   linear-gradient(0deg,rgba(5,13,24,.85) 0%,transparent 35%)}
@@ -81,8 +79,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #intro.run .hud{opacity:1}
 .ibar{position:absolute;z-index:2;bottom:clamp(16px,3vw,36px);right:clamp(20px,4vw,56px);display:flex;align-items:center;gap:14px}
 .ibar .pg{width:110px;height:2px;background:rgba(142,197,255,.18);position:relative;overflow:hidden}
-.ibar .pg i{position:absolute;inset:0;background:var(--acc);transform-origin:right;transform:scaleX(0);transition:transform 5s linear}
-#intro.run .ibar .pg i{transform:scaleX(1)}
+.ibar .pg i{position:absolute;inset:0;background:var(--acc);transform-origin:right;transform:scaleX(0)}
 .ibar button{background:none;border:0;color:#9fb3c9;font-size:14px;min-height:44px;padding:0 6px}
 @media(max-width:700px){
   .ib{grid-template-columns:1fr;align-content:end;gap:18px;padding:64px 24px 150px}
@@ -244,8 +241,8 @@ const TYPES = {
   house:      {label:'بيوت',  one:'بيت', color:'#5fe0b5'}
 };
 const STAGES = ['الأرض','الأساسات','الهيكل','التشطيب','الافتتاح'];
-/* صور الدخولية بالترتيب، والأخيرة هي اللي تنفتح كباب */
-const INTRO_PHOTOS = ['img/intro/work-1.jpg', 'img/intro/work-2.jpg', 'img/intro/work-3.jpg', 'img/intro/work-4.jpg'];
+/* فيديو الدخولية (بدون صوت)، وآخر لقطة منه هي اللي تنفتح كباب */
+const INTRO_VIDEO = {src: 'img/intro/intro.mp4', poster: 'img/intro/intro-poster.jpg', last: 'img/intro/intro-last.jpg'};
 
 /* كل مشروع: الاسم، النوع، الفروع. لكل فرع: الاسم، الإحداثيات [خط الطول، خط العرض]، تاريخ الافتتاح [سنة، شهر، يوم]،
    والصور اختيارية: photos: ['img/x-1.jpg', ... خمس صور بترتيب المراحل] */
@@ -492,13 +489,20 @@ function endIntro() {
 }
 $('#enter').addEventListener('click', endIntro);
 {
-  const shots = INTRO_PHOTOS;
-  $('#bgs').innerHTML = shots.map((src, k) => `<img src="${esc(src)}" alt="" ${k ? 'loading="eager"' : 'fetchpriority="high"'}>`).join('');
-  document.querySelectorAll('.door').forEach(d => d.innerHTML = `<img src="${esc(shots[shots.length - 1])}" alt="">`);
-  const imgs = [...document.querySelectorAll('#bgs img')];
-  const per = 5000 / shots.length;
-  imgs.forEach((im, k) => setTimeout(() => { imgs.forEach(x => x.classList.toggle('on', x === im)); }, reduce ? 0 : 60 + k * per));
-  if (reduce) imgs.forEach((x, k) => x.classList.toggle('on', k === imgs.length - 1));
+  $('#bgs').innerHTML = `<video muted playsinline autoplay preload="auto" disablepictureinpicture poster="${esc(INTRO_VIDEO.poster)}"><source src="${esc(INTRO_VIDEO.src)}" type="video/mp4"></video>`;
+  document.querySelectorAll('.door').forEach(d => d.innerHTML = `<img src="${esc(INTRO_VIDEO.last)}" alt="">`);
+  const vid = $('#bgs video'), bar = $('.ibar .pg i');
+  vid.muted = true; vid.defaultMuted = true;
+  let started = false;
+  vid.addEventListener('playing', () => { started = true; });
+  vid.addEventListener('timeupdate', () => { if (vid.duration) bar.style.transform = `scaleX(${vid.currentTime / vid.duration})`; });
+  vid.addEventListener('ended', endIntro);
+  vid.addEventListener('error', () => setTimeout(endIntro, 2500));
+  if (reduce) { vid.removeAttribute('autoplay'); vid.pause(); }
+  else {
+    const p = vid.play(); if (p && p.catch) p.catch(() => {});
+    setTimeout(() => { if (!started) { bar.style.transition = 'transform 4s linear'; bar.style.transform = 'scaleX(1)'; setTimeout(endIntro, 4000); } }, 1800);
+  }
   const first = flat[0], years = flat.map(x => x.b.opened[0]);
   const since = years.length ? Math.min(...years) : null;
   $('#kp').innerHTML = (since ? `<div><b data-to="${since}" data-from="${since - 30}">${since}</b><span>أول افتتاح</span></div>` : '')
@@ -514,7 +518,7 @@ $('#enter').addEventListener('click', endIntro);
   });
   requestAnimationFrame(() => requestAnimationFrame(() => { $('#intro').classList.add('run'); count(); }));
 }
-setTimeout(endIntro, reduce ? 600 : 5600);
+setTimeout(endIntro, reduce ? 1200 : 12000);
 start();
 }
 </script>
