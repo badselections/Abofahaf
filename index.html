@@ -30,11 +30,26 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #intro{position:fixed;inset:0;z-index:50;overflow:hidden;color:#f2f5f9;
   background:radial-gradient(90% 70% at 30% 55%,#10233d 0%,#081424 55%,#050d18 100%);
   transition:opacity .9s ease,visibility .9s}
-#intro::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(142,197,255,.16) 1px,transparent 1.2px);background-size:22px 22px;
+#intro::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:radial-gradient(rgba(142,197,255,.16) 1px,transparent 1.2px);background-size:22px 22px;
   -webkit-mask-image:radial-gradient(70% 70% at 35% 55%,#000 30%,transparent 80%);mask-image:radial-gradient(70% 70% at 35% 55%,#000 30%,transparent 80%)}
 #intro.gone{opacity:0;visibility:hidden}
-#intro.gone .art{transform:scale(1.35) translateY(4%);filter:blur(3px)}
-.ib{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);align-items:center;
+.bgs{position:absolute;inset:0;z-index:0;background:#050d18}
+.bgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.14);
+  transition:opacity .7s ease,transform 2.4s cubic-bezier(.2,.6,.3,1)}
+.bgs img.on{opacity:1;transform:scale(1.02)}
+.shade{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(270deg,rgba(5,13,24,.92) 0%,rgba(5,13,24,.72) 38%,rgba(5,13,24,.25) 70%,rgba(5,13,24,.45) 100%),
+  linear-gradient(0deg,rgba(5,13,24,.85) 0%,transparent 35%)}
+#intro.opening{background:transparent}
+#intro.opening::before,#intro.opening .bgs,#intro.opening .shade,#intro.opening .ib,#intro.opening .hud,#intro.opening .ibar{opacity:0!important;transition:opacity .25s!important}
+.door{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;z-index:5;display:none;transition:transform 1s cubic-bezier(.7,0,.2,1) .15s}
+.door.l{left:0}.door.r{right:0}
+.door img{position:absolute;top:0;height:100%;width:100vw;object-fit:cover;transform:scale(1.02)}
+.door.l img{left:0}.door.r img{right:0}
+.door::after{content:"";position:absolute;inset:0;background:rgba(5,13,24,.55)}
+#intro.opening .door{display:block}
+#intro.opening.go .door.l{transform:translateX(-101%)}#intro.opening.go .door.r{transform:translateX(101%)}
+.ib{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;
   gap:clamp(12px,3vw,48px);padding:clamp(40px,6vw,90px) clamp(28px,6vw,96px) 110px}
 .ib .art{position:relative;aspect-ratio:400/260;transition:transform 1.1s cubic-bezier(.5,0,.2,1),filter 1s}
 .ib .art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -70,7 +85,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #intro.run .ibar .pg i{transform:scaleX(1)}
 .ibar button{background:none;border:0;color:#9fb3c9;font-size:14px;min-height:44px;padding:0 6px}
 @media(max-width:700px){
-  .ib{grid-template-columns:1fr;align-content:center;gap:18px;padding:64px 24px 120px}
+  .ib{grid-template-columns:1fr;align-content:end;gap:18px;padding:64px 24px 150px}
+  .shade{background:linear-gradient(0deg,rgba(5,13,24,.95) 0%,rgba(5,13,24,.75) 45%,rgba(5,13,24,.2) 80%,rgba(5,13,24,.4) 100%)}
   .ib .art{order:2;margin-inline:-24px}
   .kp{margin-top:20px}.kp div{min-width:0}
   .hud{left:24px;bottom:70px}
@@ -166,6 +182,9 @@ header{position:fixed;top:0;inset-inline:0;z-index:10;display:flex;flex-wrap:wra
 <body>
 
 <div id="intro" role="dialog" aria-label="مقدمة">
+  <div class="bgs" id="bgs"></div>
+  <div class="shade"></div>
+  <div class="door l"></div><div class="door r"></div>
   <div class="ib">
     <div class="txt">
       <div class="ln1"><i></i>إشراف وتنفيذ مشاريع</div>
@@ -173,7 +192,6 @@ header{position:fixed;top:0;inset-inline:0;z-index:10;display:flex;flex-wrap:wra
       <p><span class="mask"><span style="--d:.6s">من الأرض الفاضية إلى يوم الافتتاح.</span></span></p>
       <div class="kp" id="kp"></div>
     </div>
-    <div class="art" id="introArt"></div>
   </div>
   <div class="hud" id="hud"></div>
   <div class="ibar"><div class="pg"><i></i></div><button id="enter">تخطي ←</button></div>
@@ -226,6 +244,8 @@ const TYPES = {
   house:      {label:'بيوت',  one:'بيت', color:'#5fe0b5'}
 };
 const STAGES = ['الأرض','الأساسات','الهيكل','التشطيب','الافتتاح'];
+/* صور الدخولية بالترتيب، والأخيرة هي اللي تنفتح كباب */
+const INTRO_PHOTOS = ['img/intro/work-1.jpg', 'img/intro/work-2.jpg', 'img/intro/work-3.jpg', 'img/intro/work-4.jpg'];
 
 /* كل مشروع: الاسم، النوع، الفروع. لكل فرع: الاسم، الإحداثيات [خط الطول، خط العرض]، تاريخ الافتتاح [سنة، شهر، يوم]،
    والصور اختيارية: photos: ['img/x-1.jpg', ... خمس صور بترتيب المراحل] */
@@ -462,42 +482,23 @@ function start() {
 let introDone = false, mapReady = false;
 function endIntro() {
   if (introDone) return; introDone = true;
-  $('#intro').classList.add('gone');
+  const it = $('#intro');
+  if (reduce) { it.classList.add('gone'); if (map && mapReady) fitAll(); return; }
+  it.classList.add('opening');
+  requestAnimationFrame(() => requestAnimationFrame(() => it.classList.add('go')));
+  setTimeout(() => it.classList.add('gone'), 1300);
+  if (map && mapReady) fitAll();
   if (map && mapReady) fitAll();
 }
 $('#enter').addEventListener('click', endIntro);
-/* مجسّم معماري للمقدمة */
-function massSVG() {
-  const C = {con: ['#e3e9f0', '#aebbc9', '#7d8ca1'], gnd: ['#1a2d46', '#122236', '#0d1a2b'], stl: ['#ffd84a', '#e3b70d', '#a88600']};
-  const poly = (a, f, extra = '') => `<polygon points="${pts(a)}" fill="${f}" ${extra}/>`;
-  const box = (x0, y0, z0, x1, y1, z1, m, cls, d) => `<g class="${cls}" style="--d:${d}ms">`
-    + poly([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]], C[m][1])
-    + poly([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]], C[m][2])
-    + poly([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]], C[m][0]) + `</g>`;
-  const W = 12, D = 7, H = 5, R = 6.6;
-  let o = '', t = 0;
-  o += box(-1.6, -1.6, -.35, 13.6, 8.6, 0, 'gnd', 'pc', 0);
-  o += box(0, 0, 0, W, D, .35, 'con', 'pc', 250);
-  [0, 4, 8, 12].flatMap(x => [0, D].map(y => [x, y])).sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]))
-    .forEach(([x, y], k) => o += box(Math.min(x, W - .35), Math.min(y, D - .35), .35, Math.min(x, W - .35) + .35, Math.min(y, D - .35) + .35, H, 'stl', 'gr', 650 + k * 70));
-  t = 1250;
-  o += `<g style="--d:${t}ms">` + [0, 4, 8, 12].map(x => `<polyline pathLength="1" class="tr" points="${pts([[x,0,H],[x,D/2,R],[x,D,H]])}" fill="none" stroke="#ffd84a" stroke-width="1.6"/>`).join('')
-    + `<polyline pathLength="1" class="tr" points="${pts([[0,D/2,R],[W,D/2,R]])}" fill="none" stroke="#ffd84a" stroke-width="1.6"/></g>`;
-  o += `<g class="pc" style="--d:1700ms">${poly([[0,0,H],[W,0,H],[W,D/2,R],[0,D/2,R]], '#c3ceda')}</g>`;
-  [[0,1.75],[1.75,3.5],[8.5,10.25],[10.25,12]].forEach(([a, b], k) => o += box(a, D - .15, .35, b, D, H, 'con', 'pc', 1850 + k * 90));
-  o += box(3.5, D - .15, 3.4, 8.5, D, H, 'con', 'pc', 2000);
-  [[0,1.75],[1.75,3.5],[3.5,5.25],[5.25,7]].forEach(([a, b], k) => o += box(W - .15, a, .35, W, b, H, 'con', 'pc', 2150 + k * 90));
-  o += `<g class="pc" style="--d:2500ms">${poly([[W,0,H],[W,D,H],[W,D/2,R]], '#8e9db1')}${poly([[0,D/2,R],[W,D/2,R],[W,D,H],[0,D,H]], '#d4dde7')}</g>`;
-  o += box(0, D - .05, H - 1.05, W, D + .12, H, 'stl', 'pc', 2750);
-  o += `<g class="glow" style="--d:3000ms">${poly([[3.5,D,.35],[8.5,D,.35],[8.5,D,3.4],[3.5,D,3.4]], '#fff3c4')}`
-    + [4.2,5.5,6.8,8].map(x => poly([[x-.22,D,.35],[x+.22,D,.35],[x+.22,D,1.6],[x-.22,D,1.6]], '#e23b3b')).join('')
-    + [1.2,10.8].map(x => poly([[x-.4,D+.01,1.3],[x+.4,D+.01,1.3],[x+.4,D+.01,2.9],[x-.4,D+.01,2.9]], '#3a4a5e')).join('')
-    + [1.5,3,4.5,6].map(y => { const [cx, cy] = P(W + .02, y, 3); return `<circle cx="${cx}" cy="${cy}" r="1.6" fill="#fff3c4"/>`; }).join('')
-    + `</g>`;
-  return `<svg viewBox="0 -10 400 260" aria-hidden="true">${o}</svg>`;
-}
 {
-  $('#introArt').innerHTML = massSVG();
+  const shots = INTRO_PHOTOS;
+  $('#bgs').innerHTML = shots.map((src, k) => `<img src="${esc(src)}" alt="" ${k ? 'loading="eager"' : 'fetchpriority="high"'}>`).join('');
+  document.querySelectorAll('.door').forEach(d => d.innerHTML = `<img src="${esc(shots[shots.length - 1])}" alt="">`);
+  const imgs = [...document.querySelectorAll('#bgs img')];
+  const per = 5000 / shots.length;
+  imgs.forEach((im, k) => setTimeout(() => { imgs.forEach(x => x.classList.toggle('on', x === im)); }, reduce ? 0 : 60 + k * per));
+  if (reduce) imgs.forEach((x, k) => x.classList.toggle('on', k === imgs.length - 1));
   const first = flat[0], years = flat.map(x => x.b.opened[0]);
   const since = years.length ? Math.min(...years) : null;
   $('#kp').innerHTML = (since ? `<div><b data-to="${since}" data-from="${since - 30}">${since}</b><span>أول افتتاح</span></div>` : '')
@@ -513,7 +514,7 @@ function massSVG() {
   });
   requestAnimationFrame(() => requestAnimationFrame(() => { $('#intro').classList.add('run'); count(); }));
 }
-setTimeout(endIntro, reduce ? 600 : 5200);
+setTimeout(endIntro, reduce ? 600 : 5600);
 start();
 }
 </script>
