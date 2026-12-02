@@ -26,50 +26,54 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
   linear-gradient(rgba(142,197,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(142,197,255,.035) 1px,transparent 1px);
   background-size:100px 100px,100px 100px,20px 20px,20px 20px}
 
-/* intro: لوحة مخطط هندسي */
-#intro{position:fixed;inset:0;z-index:50;background:var(--bp);overflow:hidden;
-  transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1),filter 1s,visibility 1s}
-#intro::before{content:"";position:absolute;inset:0;
-  background-image:linear-gradient(rgba(142,197,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(142,197,255,.08) 1px,transparent 1px),
-  linear-gradient(rgba(142,197,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(142,197,255,.035) 1px,transparent 1px);
-  background-size:96px 96px,96px 96px,16px 16px,16px 16px;background-position:center}
-#intro::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 45%,transparent 40%,rgba(5,20,38,.75))}
-#intro.gone{opacity:0;visibility:hidden;transform:scale(1.06);filter:blur(4px)}
-.frame{position:absolute;inset:clamp(12px,2.4vw,28px);border:1px solid rgba(142,197,255,.35);z-index:1;pointer-events:none}
-.frame i{position:absolute;width:14px;height:14px;border-color:var(--ln);border-style:solid;border-width:0}
-.frame i:nth-child(1){top:-1px;right:-1px;border-top-width:2px;border-right-width:2px}
-.frame i:nth-child(2){top:-1px;left:-1px;border-top-width:2px;border-left-width:2px}
-.frame i:nth-child(3){bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px}
-.frame i:nth-child(4){bottom:-1px;left:-1px;border-bottom-width:2px;border-left-width:2px}
-.ib{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);align-items:center;
-  gap:clamp(12px,3vw,48px);padding:clamp(40px,6vw,90px) clamp(28px,6vw,96px) 120px}
-.ib .txt{opacity:0;transform:translateY(10px);transition:opacity .9s .9s,transform .9s .9s}
-#intro.run .ib .txt{opacity:1;transform:none}
-.ib .kick{color:var(--acc);font-size:15px;font-weight:600}
-.ib h1{margin:8px 0 10px;font-size:clamp(48px,8vw,96px);line-height:1;font-weight:700;letter-spacing:-.01em}
-.ib p{margin:0;color:var(--mut);font-size:clamp(16px,1.6vw,19px);max-width:26ch}
-.ib .art{position:relative;aspect-ratio:400/250}
+/* intro: مجسّم معماري يتركّب */
+#intro{position:fixed;inset:0;z-index:50;overflow:hidden;color:#f2f5f9;
+  background:radial-gradient(90% 70% at 30% 55%,#10233d 0%,#081424 55%,#050d18 100%);
+  transition:opacity .9s ease,visibility .9s}
+#intro::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(142,197,255,.16) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(70% 70% at 35% 55%,#000 30%,transparent 80%);mask-image:radial-gradient(70% 70% at 35% 55%,#000 30%,transparent 80%)}
+#intro.gone{opacity:0;visibility:hidden}
+#intro.gone .art{transform:scale(1.35) translateY(4%);filter:blur(3px)}
+.ib{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);align-items:center;
+  gap:clamp(12px,3vw,48px);padding:clamp(40px,6vw,90px) clamp(28px,6vw,96px) 110px}
+.ib .art{position:relative;aspect-ratio:400/260;transition:transform 1.1s cubic-bezier(.5,0,.2,1),filter 1s}
 .ib .art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ib .art .ln{stroke-width:1.1}
-.ib .art .ln.ac{stroke-width:1.5}
-.ib .art .lb,.ib .art .lbl{display:none}
-.tblock{position:absolute;z-index:2;bottom:clamp(12px,2.4vw,28px);left:clamp(12px,2.4vw,28px);display:grid;grid-template-columns:repeat(3,auto);
-  border-top:1px solid rgba(142,197,255,.35);border-right:1px solid rgba(142,197,255,.35);font-size:12px;color:var(--mut);
-  opacity:0;transition:opacity .8s 1.4s}
-#intro.run .tblock{opacity:1}
-.tblock div{padding:8px 14px;border-left:1px solid rgba(142,197,255,.2)}
-.tblock b{display:block;color:var(--paper);font-size:13px;font-weight:600;white-space:nowrap}
-.ibar{position:absolute;z-index:2;bottom:clamp(12px,2.4vw,28px);right:clamp(12px,2.4vw,28px);display:flex;align-items:center;gap:14px}
-.ibar .pg{width:120px;height:2px;background:rgba(142,197,255,.2);position:relative;overflow:hidden}
-.ibar .pg i{position:absolute;inset:0;background:var(--acc);transform-origin:right;transform:scaleX(0);transition:transform 4.4s linear}
+.ib .art::after{content:"";position:absolute;left:-5%;right:-5%;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--acc),transparent);
+  box-shadow:0 0 18px 2px rgba(245,197,24,.5);opacity:0}
+#intro.run .art::after{animation:scan 1.1s 3.3s ease-in-out forwards}
+@keyframes scan{0%{opacity:0;top:5%}15%{opacity:1}85%{opacity:1}100%{opacity:0;top:95%}}
+.pc{opacity:0;transform:translateY(-26px);transition:opacity .55s ease var(--d),transform .75s cubic-bezier(.2,.9,.25,1.1) var(--d)}
+.gr{opacity:0;transform:scaleY(0);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .2s var(--d),transform .6s cubic-bezier(.3,.9,.3,1) var(--d)}
+.tr{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s ease var(--d)}
+#intro.run .pc,#intro.run .gr{opacity:1;transform:none}
+#intro.run .tr{stroke-dashoffset:0}
+.glow{opacity:0;transition:opacity 1s var(--d)}#intro.run .glow{opacity:1}
+.ib .txt .ln1{display:flex;align-items:center;gap:12px;color:var(--acc);font-size:15px;font-weight:600}
+.ib .txt .ln1 i{height:2px;width:0;background:var(--acc);transition:width .8s .6s}
+#intro.run .ib .txt .ln1 i{width:44px}
+.mask{overflow:hidden;display:block;padding-bottom:.08em}
+.mask>span{display:block;transform:translateY(110%);transition:transform 1s cubic-bezier(.2,.8,.2,1) var(--d)}
+#intro.run .mask>span{transform:none}
+.ib h1{margin:10px 0 12px;font-size:clamp(56px,8.5vw,108px);line-height:1;font-weight:700}
+.ib p{margin:0;color:#9fb3c9;font-size:clamp(16px,1.5vw,19px);max-width:28ch}
+.kp{display:flex;gap:clamp(18px,3vw,40px);margin-top:28px;opacity:0;transition:opacity .8s 1.3s}
+#intro.run .kp{opacity:1}
+.kp div{border-top:1px solid rgba(142,197,255,.25);padding-top:10px;min-width:84px}
+.kp b{display:block;font-size:clamp(22px,2.4vw,30px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.kp span{color:#8aa0b8;font-size:13px}
+.hud{position:absolute;z-index:2;bottom:clamp(16px,3vw,36px);left:clamp(20px,4vw,56px);display:flex;align-items:center;gap:10px;
+  font-size:13px;color:#8aa0b8;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .8s 1.6s}
+#intro.run .hud{opacity:1}
+.ibar{position:absolute;z-index:2;bottom:clamp(16px,3vw,36px);right:clamp(20px,4vw,56px);display:flex;align-items:center;gap:14px}
+.ibar .pg{width:110px;height:2px;background:rgba(142,197,255,.18);position:relative;overflow:hidden}
+.ibar .pg i{position:absolute;inset:0;background:var(--acc);transform-origin:right;transform:scaleX(0);transition:transform 5s linear}
 #intro.run .ibar .pg i{transform:scaleX(1)}
-.ibar button{background:none;border:0;color:var(--mut);font-size:14px;min-height:44px;padding:0 6px}
+.ibar button{background:none;border:0;color:#9fb3c9;font-size:14px;min-height:44px;padding:0 6px}
 @media(max-width:700px){
-  .ib{grid-template-columns:1fr;align-content:center;gap:28px;padding:70px 28px 150px;text-align:start}
-  .ib .art{order:2;margin-inline:-28px}
-  .ib h1{font-size:56px}
-  .tblock{grid-template-columns:repeat(2,auto);right:clamp(12px,2.4vw,28px);left:auto;bottom:70px}
-  .tblock div:nth-child(3){display:none}
+  .ib{grid-template-columns:1fr;align-content:center;gap:18px;padding:64px 24px 120px}
+  .ib .art{order:2;margin-inline:-24px}
+  .kp{margin-top:20px}.kp div{min-width:0}
+  .hud{left:24px;bottom:70px}
 }
 /* top bar */
 header{position:fixed;top:0;inset-inline:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px max(3vw,14px);
@@ -156,22 +160,22 @@ header{position:fixed;top:0;inset-inline:0;z-index:10;display:flex;flex-wrap:wra
   #cta{inset-inline:14px;bottom:14px;text-align:center}
   .stats b{font-size:16px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#intro .txt,#intro .tblock{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#intro .pc,#intro .gr,#intro .kp,#intro .hud,#intro .glow{opacity:1;transform:none}#intro .mask>span{transform:none}#intro .tr{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
 
 <div id="intro" role="dialog" aria-label="مقدمة">
-  <div class="frame"><i></i><i></i><i></i><i></i></div>
   <div class="ib">
     <div class="txt">
-      <div class="kick">إشراف وتنفيذ مشاريع</div>
-      <h1>أبو فهد</h1>
-      <p>من الأرض الفاضية إلى يوم الافتتاح. مشاريعنا على الخريطة، مرحلة بمرحلة.</p>
+      <div class="ln1"><i></i>إشراف وتنفيذ مشاريع</div>
+      <h1><span class="mask"><span style="--d:.35s">أبو فهد</span></span></h1>
+      <p><span class="mask"><span style="--d:.6s">من الأرض الفاضية إلى يوم الافتتاح.</span></span></p>
+      <div class="kp" id="kp"></div>
     </div>
     <div class="art" id="introArt"></div>
   </div>
-  <div class="tblock" id="tblock"></div>
+  <div class="hud" id="hud"></div>
   <div class="ibar"><div class="pg"><i></i></div><button id="enter">تخطي ←</button></div>
 </div>
 
@@ -462,22 +466,54 @@ function endIntro() {
   if (map && mapReady) fitAll();
 }
 $('#enter').addEventListener('click', endIntro);
-{
-  const art = $('#introArt');
-  art.innerHTML = isoSVG();
-  const gs = art.querySelectorAll('g[data-s]');
-  gs.forEach(g => g.classList.add('ghost'));
-  const first = flat[0];
-  $('#tblock').innerHTML = `
-    <div>المشروع<b>${esc(first ? first.p.name : 'مشاريع أبو فهد')}</b></div>
-    <div>الموقع<b>${esc(first ? first.p.city : '')}</b></div>
-    <div>الإحداثيات<b dir="ltr">${first ? first.b.coords[1].toFixed(4) + '° N  ' + first.b.coords[0].toFixed(4) + '° E' : ''}</b></div>`;
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    $('#intro').classList.add('run');
-    gs.forEach((g, k) => setTimeout(() => { g.classList.remove('ghost'); g.classList.add('on'); }, reduce ? 0 : 250 + k * 750));
-  }));
+/* مجسّم معماري للمقدمة */
+function massSVG() {
+  const C = {con: ['#e3e9f0', '#aebbc9', '#7d8ca1'], gnd: ['#1a2d46', '#122236', '#0d1a2b'], stl: ['#ffd84a', '#e3b70d', '#a88600']};
+  const poly = (a, f, extra = '') => `<polygon points="${pts(a)}" fill="${f}" ${extra}/>`;
+  const box = (x0, y0, z0, x1, y1, z1, m, cls, d) => `<g class="${cls}" style="--d:${d}ms">`
+    + poly([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]], C[m][1])
+    + poly([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]], C[m][2])
+    + poly([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]], C[m][0]) + `</g>`;
+  const W = 12, D = 7, H = 5, R = 6.6;
+  let o = '', t = 0;
+  o += box(-1.6, -1.6, -.35, 13.6, 8.6, 0, 'gnd', 'pc', 0);
+  o += box(0, 0, 0, W, D, .35, 'con', 'pc', 250);
+  [0, 4, 8, 12].flatMap(x => [0, D].map(y => [x, y])).sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]))
+    .forEach(([x, y], k) => o += box(Math.min(x, W - .35), Math.min(y, D - .35), .35, Math.min(x, W - .35) + .35, Math.min(y, D - .35) + .35, H, 'stl', 'gr', 650 + k * 70));
+  t = 1250;
+  o += `<g style="--d:${t}ms">` + [0, 4, 8, 12].map(x => `<polyline pathLength="1" class="tr" points="${pts([[x,0,H],[x,D/2,R],[x,D,H]])}" fill="none" stroke="#ffd84a" stroke-width="1.6"/>`).join('')
+    + `<polyline pathLength="1" class="tr" points="${pts([[0,D/2,R],[W,D/2,R]])}" fill="none" stroke="#ffd84a" stroke-width="1.6"/></g>`;
+  o += `<g class="pc" style="--d:1700ms">${poly([[0,0,H],[W,0,H],[W,D/2,R],[0,D/2,R]], '#c3ceda')}</g>`;
+  [[0,1.75],[1.75,3.5],[8.5,10.25],[10.25,12]].forEach(([a, b], k) => o += box(a, D - .15, .35, b, D, H, 'con', 'pc', 1850 + k * 90));
+  o += box(3.5, D - .15, 3.4, 8.5, D, H, 'con', 'pc', 2000);
+  [[0,1.75],[1.75,3.5],[3.5,5.25],[5.25,7]].forEach(([a, b], k) => o += box(W - .15, a, .35, W, b, H, 'con', 'pc', 2150 + k * 90));
+  o += `<g class="pc" style="--d:2500ms">${poly([[W,0,H],[W,D,H],[W,D/2,R]], '#8e9db1')}${poly([[0,D/2,R],[W,D/2,R],[W,D,H],[0,D,H]], '#d4dde7')}</g>`;
+  o += box(0, D - .05, H - 1.05, W, D + .12, H, 'stl', 'pc', 2750);
+  o += `<g class="glow" style="--d:3000ms">${poly([[3.5,D,.35],[8.5,D,.35],[8.5,D,3.4],[3.5,D,3.4]], '#fff3c4')}`
+    + [4.2,5.5,6.8,8].map(x => poly([[x-.22,D,.35],[x+.22,D,.35],[x+.22,D,1.6],[x-.22,D,1.6]], '#e23b3b')).join('')
+    + [1.2,10.8].map(x => poly([[x-.4,D+.01,1.3],[x+.4,D+.01,1.3],[x+.4,D+.01,2.9],[x-.4,D+.01,2.9]], '#3a4a5e')).join('')
+    + [1.5,3,4.5,6].map(y => { const [cx, cy] = P(W + .02, y, 3); return `<circle cx="${cx}" cy="${cy}" r="1.6" fill="#fff3c4"/>`; }).join('')
+    + `</g>`;
+  return `<svg viewBox="0 -10 400 260" aria-hidden="true">${o}</svg>`;
 }
-setTimeout(endIntro, reduce ? 600 : 4800);
+{
+  $('#introArt').innerHTML = massSVG();
+  const first = flat[0], years = flat.map(x => x.b.opened[0]);
+  const since = years.length ? Math.min(...years) : null;
+  $('#kp').innerHTML = (since ? `<div><b data-to="${since}" data-from="${since - 30}">${since}</b><span>أول افتتاح</span></div>` : '')
+    + `<div><b data-to="${flat.length}" data-from="0">${flat.length}</b><span>فروع منفّذة</span></div>`
+    + (first ? `<div><b>${esc(first.p.city)}</b><span>المدينة</span></div>` : '');
+  if (first) $('#hud').innerHTML = `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#f5c518" stroke-width="1.3"><circle cx="9" cy="9" r="5"/><path d="M9 0v5M9 13v5M0 9h5M13 9h5"/></svg>
+    <span dir="ltr"><span data-to="${first.b.coords[1]}" data-from="0" data-dec="4">0</span>° N &nbsp; <span data-to="${first.b.coords[0]}" data-from="0" data-dec="4">0</span>° E</span>`;
+  const count = () => document.querySelectorAll('#intro [data-to]').forEach(el => {
+    const to = +el.dataset.to, from = +el.dataset.from, dec = +(el.dataset.dec || 0), t0 = performance.now(), dur = 1600;
+    const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = (from + (to - from) * e).toFixed(dec); if (k < 1) requestAnimationFrame(step); };
+    if (reduce) el.textContent = to.toFixed(dec); else setTimeout(() => requestAnimationFrame(step), 1300);
+  });
+  requestAnimationFrame(() => requestAnimationFrame(() => { $('#intro').classList.add('run'); count(); }));
+}
+setTimeout(endIntro, reduce ? 600 : 5200);
 start();
 }
 </script>
