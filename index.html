@@ -26,19 +26,51 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
   linear-gradient(rgba(142,197,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(142,197,255,.035) 1px,transparent 1px);
   background-size:100px 100px,100px 100px,20px 20px,20px 20px}
 
-/* intro */
-#intro{position:fixed;inset:0;z-index:50;background:var(--bp);display:grid;place-items:center;transition:opacity .8s,visibility .8s}
-#intro.gone{opacity:0;visibility:hidden}
-#intro .wrap{width:min(520px,86vw);text-align:center}
-#intro svg{width:100%;height:auto;overflow:visible}
-#intro .d{fill:none;stroke:var(--ln);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:draw 1.6s ease forwards}
-#intro .dim{stroke-width:.8;opacity:.55}
-#intro h1{margin:18px 0 4px;font-size:clamp(32px,7vw,48px);line-height:1.05;opacity:0;animation:up .7s 1.5s forwards}
-#intro p{margin:0;color:var(--mut);opacity:0;animation:up .7s 1.8s forwards}
-#intro .skip{margin-top:26px;background:none;border:1px solid rgba(142,197,255,.4);border-radius:99px;padding:10px 22px;min-height:44px;opacity:0;animation:up .6s 2.1s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
+/* intro: لوحة مخطط هندسي */
+#intro{position:fixed;inset:0;z-index:50;background:var(--bp);overflow:hidden;
+  transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1),filter 1s,visibility 1s}
+#intro::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(142,197,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(142,197,255,.08) 1px,transparent 1px),
+  linear-gradient(rgba(142,197,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(142,197,255,.035) 1px,transparent 1px);
+  background-size:96px 96px,96px 96px,16px 16px,16px 16px;background-position:center}
+#intro::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 45%,transparent 40%,rgba(5,20,38,.75))}
+#intro.gone{opacity:0;visibility:hidden;transform:scale(1.06);filter:blur(4px)}
+.frame{position:absolute;inset:clamp(12px,2.4vw,28px);border:1px solid rgba(142,197,255,.35);z-index:1;pointer-events:none}
+.frame i{position:absolute;width:14px;height:14px;border-color:var(--ln);border-style:solid;border-width:0}
+.frame i:nth-child(1){top:-1px;right:-1px;border-top-width:2px;border-right-width:2px}
+.frame i:nth-child(2){top:-1px;left:-1px;border-top-width:2px;border-left-width:2px}
+.frame i:nth-child(3){bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px}
+.frame i:nth-child(4){bottom:-1px;left:-1px;border-bottom-width:2px;border-left-width:2px}
+.ib{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);align-items:center;
+  gap:clamp(12px,3vw,48px);padding:clamp(40px,6vw,90px) clamp(28px,6vw,96px) 120px}
+.ib .txt{opacity:0;transform:translateY(10px);transition:opacity .9s .9s,transform .9s .9s}
+#intro.run .ib .txt{opacity:1;transform:none}
+.ib .kick{color:var(--acc);font-size:15px;font-weight:600}
+.ib h1{margin:8px 0 10px;font-size:clamp(48px,8vw,96px);line-height:1;font-weight:700;letter-spacing:-.01em}
+.ib p{margin:0;color:var(--mut);font-size:clamp(16px,1.6vw,19px);max-width:26ch}
+.ib .art{position:relative;aspect-ratio:400/250}
+.ib .art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ib .art .ln{stroke-width:1.1}
+.ib .art .ln.ac{stroke-width:1.5}
+.ib .art .lb,.ib .art .lbl{display:none}
+.tblock{position:absolute;z-index:2;bottom:clamp(12px,2.4vw,28px);left:clamp(12px,2.4vw,28px);display:grid;grid-template-columns:repeat(3,auto);
+  border-top:1px solid rgba(142,197,255,.35);border-right:1px solid rgba(142,197,255,.35);font-size:12px;color:var(--mut);
+  opacity:0;transition:opacity .8s 1.4s}
+#intro.run .tblock{opacity:1}
+.tblock div{padding:8px 14px;border-left:1px solid rgba(142,197,255,.2)}
+.tblock b{display:block;color:var(--paper);font-size:13px;font-weight:600;white-space:nowrap}
+.ibar{position:absolute;z-index:2;bottom:clamp(12px,2.4vw,28px);right:clamp(12px,2.4vw,28px);display:flex;align-items:center;gap:14px}
+.ibar .pg{width:120px;height:2px;background:rgba(142,197,255,.2);position:relative;overflow:hidden}
+.ibar .pg i{position:absolute;inset:0;background:var(--acc);transform-origin:right;transform:scaleX(0);transition:transform 4.4s linear}
+#intro.run .ibar .pg i{transform:scaleX(1)}
+.ibar button{background:none;border:0;color:var(--mut);font-size:14px;min-height:44px;padding:0 6px}
+@media(max-width:700px){
+  .ib{grid-template-columns:1fr;align-content:center;gap:28px;padding:70px 28px 150px;text-align:start}
+  .ib .art{order:2;margin-inline:-28px}
+  .ib h1{font-size:56px}
+  .tblock{grid-template-columns:repeat(2,auto);right:clamp(12px,2.4vw,28px);left:auto;bottom:70px}
+  .tblock div:nth-child(3){display:none}
+}
 /* top bar */
 header{position:fixed;top:0;inset-inline:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px max(3vw,14px);
   background:linear-gradient(var(--bp) 30%,transparent)}
@@ -124,26 +156,23 @@ header{position:fixed;top:0;inset-inline:0;z-index:10;display:flex;flex-wrap:wra
   #cta{inset-inline:14px;bottom:14px;text-align:center}
   .stats b{font-size:16px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#intro .d{stroke-dashoffset:0}#intro h1,#intro p,#intro .skip{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#intro .txt,#intro .tblock{opacity:1}}
 </style>
 </head>
 <body>
 
 <div id="intro" role="dialog" aria-label="مقدمة">
-  <div class="wrap">
-    <svg viewBox="0 0 400 220" aria-hidden="true">
-      <path class="d dim" style="--l:420" d="M0 196H400"/>
-      <path class="d" style="--l:900" d="M40 196V96H360V196M40 96L60 70H340L360 96"/>
-      <path class="d" style="--l:520" d="M130 196V128H270V196M150 128V196M170 128V196M190 128V196M210 128V196M230 128V196M250 128V196"/>
-      <path class="d" style="--l:400" d="M60 120H105V160H60ZM295 120H340V160H295Z"/>
-      <path class="d" style="--l:300" d="M70 82H330"/>
-      <path class="d dim" style="--l:420" d="M40 212H360M40 207V217M360 207V217"/>
-      <path class="d dim" style="--l:200" d="M376 96V196M371 96H381M371 196H381"/>
-    </svg>
-    <h1>أبو فهد</h1>
-    <p>إشراف وتنفيذ: من الأرض الفاضية إلى يوم الافتتاح</p>
-    <button class="skip" id="enter">ادخل الخريطة</button>
+  <div class="frame"><i></i><i></i><i></i><i></i></div>
+  <div class="ib">
+    <div class="txt">
+      <div class="kick">إشراف وتنفيذ مشاريع</div>
+      <h1>أبو فهد</h1>
+      <p>من الأرض الفاضية إلى يوم الافتتاح. مشاريعنا على الخريطة، مرحلة بمرحلة.</p>
+    </div>
+    <div class="art" id="introArt"></div>
   </div>
+  <div class="tblock" id="tblock"></div>
+  <div class="ibar"><div class="pg"><i></i></div><button id="enter">تخطي ←</button></div>
 </div>
 
 <div id="map" aria-label="خريطة المشاريع"></div>
@@ -433,7 +462,22 @@ function endIntro() {
   if (map && mapReady) fitAll();
 }
 $('#enter').addEventListener('click', endIntro);
-setTimeout(endIntro, reduce ? 300 : 4200);
+{
+  const art = $('#introArt');
+  art.innerHTML = isoSVG();
+  const gs = art.querySelectorAll('g[data-s]');
+  gs.forEach(g => g.classList.add('ghost'));
+  const first = flat[0];
+  $('#tblock').innerHTML = `
+    <div>المشروع<b>${esc(first ? first.p.name : 'مشاريع أبو فهد')}</b></div>
+    <div>الموقع<b>${esc(first ? first.p.city : '')}</b></div>
+    <div>الإحداثيات<b dir="ltr">${first ? first.b.coords[1].toFixed(4) + '° N  ' + first.b.coords[0].toFixed(4) + '° E' : ''}</b></div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    $('#intro').classList.add('run');
+    gs.forEach((g, k) => setTimeout(() => { g.classList.remove('ghost'); g.classList.add('on'); }, reduce ? 0 : 250 + k * 750));
+  }));
+}
+setTimeout(endIntro, reduce ? 600 : 4800);
 start();
 }
 </script>
